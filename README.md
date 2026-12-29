@@ -1,3 +1,13 @@
+---
+title: Semantic RAG Optimizer
+emoji: ⚡
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Semantic RAG Optimizer
 
 An end-to-end Retrieval-Augmented Generation (RAG) application and optimization workbench built with **Python, FastAPI, React, TypeScript, Sentence Transformers, and SQLite**.
@@ -219,6 +229,22 @@ To connect a live OpenAI-compatible provider (OpenAI, OpenRouter, Azure OpenAI, 
 | `FAST_MODEL_NAME` | `gpt-4o-mini` | Model identifier for fast-tier routing |
 | `STRONG_MODEL_NAME` | `gpt-4o` | Model identifier for strong-tier & baseline routing |
 | `RAG_DB_PATH` | `backend/data/rag_optimizer.db` | Path to the SQLite database file |
+| `SEED_DEMO_BENCHMARK` | `0` | Set to `1` to run the 50-question demo benchmark automatically on first boot |
+
+---
+
+## Deploy on Hugging Face Spaces
+
+This repository includes a multi-stage [Dockerfile](Dockerfile) configured for **Hugging Face Docker Spaces** (`app_port: 7860`, pre-cached `all-MiniLM-L6-v2` ONNX weights, and automatic demo corpus + 50-question benchmark seeding):
+
+1. Create a new Space at [huggingface.co/new-space](https://huggingface.co/new-space) and choose **Docker** as the Space SDK (Free CPU Basic hardware works).
+2. Either push this repository directly to your Space's Git URL:
+   ```bash
+   git remote add space https://huggingface.co/spaces/<your-username>/<your-space-name>
+   git push space main
+   ```
+   **Or** connect your GitHub repository / upload the project files via the Hugging Face Space **Files** tab.
+3. Optional: add `OPENAI_API_KEY` as a **Repository Secret** in the Space **Settings** tab if you want live LLM responses instead of Demo Mode.
 
 ---
 

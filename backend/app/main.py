@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,15 @@ async def lifespan(_app: FastAPI):
         cfg = load_config(conn)
         seed_demo_corpus_if_empty(conn, cfg)
         get_embedding_service(cfg.embedding_model)._ensure_loaded()
+        if os.getenv("SEED_DEMO_BENCHMARK", "0") == "1":
+            cnt = conn.execute("SELECT COUNT(*) AS c FROM benchmark_runs").fetchone()["c"]
+            if int(cnt) == 0:
+                execute_benchmark(
+                    conn=conn,
+                    cfg=cfg,
+                    name="Demo 50-Question Benchmark",
+                    clear_cache_before_run=True,
+                )
     yield
 
 
